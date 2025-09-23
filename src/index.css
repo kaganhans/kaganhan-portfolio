@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --container: 1180px; }
+
+/* Global temel stiller */
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-white text-ink; }
+  .dark body { @apply bg-[#0B1220] text-white; }
+}
+
+/* Yardımcı sınıflar */
+@layer utilities {
+  .container { @apply mx-auto px-5; max-width: var(--container); }
+  .section-title { @apply text-2xl font-semibold tracking-tight text-ink dark:text-white; }
+  .badge { @apply inline-block rounded-lg border-2 border-brand px-3 py-1 text-xs font-medium text-brand; }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2 text-sm font-medium text-white hover:opacity-90 transition; }
+  .btn-outline { @apply inline-flex items-center gap-2 rounded-md border border-brand px-4 py-2 text-sm font-medium text-brand hover:bg-brand/5; }
+  .link { @apply text-brand no-underline hover:underline underline-offset-2; }
+}
